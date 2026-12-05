@@ -103,3 +103,24 @@ Description: tiny free proxy server
  You can use every proxy as a standalone program (socks, proxy, tcppm, udppm, tlspr) or use combined program (3proxy). Combined proxy additionally supports features like access control, bandwidth limiting, limiting daily/weekly/monthly traffic amount, proxy chaining, log rotation, syslog and ODBC logging, etc.
  It's created to be small, simple and yet very functional.
 
+Package: 3proxy
+Architecture: arm64
+Version: 1.0.5-261205110511
+Priority: optional
+Section: net
+Maintainer: z3APA3A <3apa3a@3proxy.org>
+Installed-Size: 772
+Depends: libc6 (>= 2.34), libpcre2-8-0 (>= 10.32), libssl3 (>= 3.0.0~~alpha1)
+Filename: pool/current/main/3/3proxy/arm64/3proxy-1.0.5.arm64.deb
+Size: 249892
+MD5sum: 97d1a0726de40e774e15468dbae616fd
+SHA1: 84ae82c541443dfe9b61e7bec375f88c514238fb
+SHA256: 94185a8ca01d5536e3e569b64b51145dd3f4535f400b38e7b1bd85aa942c0ea2
+SHA512: 2270293f75a49eda50ce07931bd0cb568c88c284adacaa4700b1583268c2f8eef7509eb2e3cbc78ac15197cd6796dca201f3f36fc1eabe8ee8482373701a071f
+Homepage: https://3proxy.org/
+Description: tiny free proxy server
+ 3Proxy tiny free proxy server is really tiny freeware proxy servers set.
+ It includes HTTP proxy with HTTPS and FTP support, SOCKSv4/SOCKSv4.5/SOCKSv5 proxy (socks/socks.exe), POP3 proxy, SMTP proxy, FTP proxy, caching DNS proxy, TCP and UDP portmappers.
+ You can use every proxy as a standalone program (socks, proxy, tcppm, udppm, tlspr) or use combined program (3proxy). Combined proxy additionally supports features like access control, bandwidth limiting, limiting daily/weekly/monthly traffic amount, proxy chaining, log rotation, syslog and ODBC logging, etc.
+ It's created to be small, simple and yet very functional.
+
