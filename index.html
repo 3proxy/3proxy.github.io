@@ -124,8 +124,25 @@ $(document).ready(function() {
 <table border="1">
 <!-- BEGIN NEWS -->
 <tr><td>Hot news:</td><td bgcolor="white">
-	<a href="//3proxy.ru/download/">3proxy 1.0.5</a> Released December, 5 2026.
+	<a href="//3proxy.ru/download/">3proxy 1.0.6</a> Released December, 20 2026.
 </td></tr><tr><td colspan="2" bgcolor="white">
+<b>1.0.6</b>
+<p>
+<p>
+<br>! Fix: parent: a parent which failed was taken out of the choice for the rest of the connection however many attempts were left, so with a single parent parentretries made one attempt and the others were spent without connecting anywhere; a parent is taken out only while the attempts left are not more than the parents of its group, so a single one is asked parentretries times, as before 1.0 (#1293)
+<br>! Fix: parent: the length of a domain name in the reply of a SOCKS5 parent (address type 3) was taken from the wrong place, and was right only when the whole reply had been read at once; when the name came in a later read than the head of the reply, 3proxy waited for bytes which never came and the request failed at the chain timeout; the length is read where it was put (since 0.9.7)
+<br>! Fix: parent: a reply of a parent was read into the connection's buffer itself, so a reply which was not all in the buffer when it was read had what was read of it first overwritten as the rest came in; such a request failed at the chain timeout, for a parent of any type which writes its reply in more than one piece. Replies are read into a place of their own
+<br>! Fix: socks: a UDP ASSOCIATE through a SOCKS5 parent which names its relay address as a domain name (address type 3) had no relay, and its datagrams went nowhere; the name is resolved now, as an address of the family the parent was reached in
+<br>! Fix: socks: a SOCKS5 reply from a connection through a Unix socket parent (or an internal Unix socket) was built from sockaddr_un as an IPv6 address with a 108 byte path, so the client got 114 bytes instead of 6 or 22 and read the rest as payload; a bound address which is not an IP now reports 0.0.0.0:0 (#1296)
+<br>! Fix: the default Linux configuration installed as /etc/3proxy/3proxy.cfg could not reload after chroot: the configuration file to reopen was /etc/3proxy/3proxy.cfg, which does not exist inside the chroot, so services stopped and did not start again; it names /conf/3proxy.cfg as the configuration now (#1298)
+<br>! Fix: auth: a service which did not use cacheauth could store a successful authentication in the cache under the all-zero key, so empty credentials were accepted by a cacheacl service and its ACL was skipped; a key is stored only when cacheauth computed it for the request
+<br>! Fix: admin: the counters page appended each list (users, addresses, ports) using the full 64K buffer as its limit instead of the space left, so a large but valid counter configuration could write past the buffer; all appends are bounded now
+<br>! Fix: socks: a service receiving IPv6 target addresses without -6, -46 or -64 accepted an ATYP 4 address, which bypassed IPv4 deny rules through ::ffff: a.b.c.d; ATYP 4 is refused as unsupported unless the service is allowed to use IPv6
+<br>! Fix: ssl: with ssl_client_verify the certificate of the upstream was checked against the ssl_client_sni name only when one was set, and against no name at all without ssl_client_sni; it is always checked now: against the ssl_client_sni name when one is set, else against the host asked for (an IP address against the IP addresses of the certificate), and a secure parent as the parent host it is configured with, or as the host of the request when its address is 0.0.0.0; a parent on a Unix socket has no host, so it passes ssl_client_verify only when ssl_client_sni names it
+<br>! Fix: udp: a udppm started with -b smaller than 16384 copied the first datagram of a client into the buffer made for the negotiation with a SOCKS5 parent, which has the size given with -b, but limited the copy by 16384, so a datagram larger than the buffer wrote past its end; the buffer is made 16384 bytes before the copy. The negotiation with a parent needs 4096 bytes and was not bounded by a smaller -b; the buffer is made at least that size for it
+<br>! Fix: httpsrv: http cache keyed only by the raw target path, so repeated slashes aliased the same file into unbounded entries (GHSA-c7mr-7m45-q3xp); target paths are canonicalized, the cache has a bounded size with eviction and is cleared on reload; http_cache_size sets the limit (default 16M)
+<!-- END NEWS -->
+<p>
 <b>1.0.5</b>
 <p>
 <p>
@@ -140,7 +157,6 @@ $(document).ready(function() {
 <br>! Fix: ftppr: every PASS kept its password for as long as the process ran, and only the last of them was freed at the end of the connection, so a client repeating PASS on one connection grew the process by the size of a password with each, 2 KiB with the longest, and closing the connection gave none of it back; the password of the PASS before is freed now
 <br>! Fix: ftppr: any command before the login ended the connection with 810, and the client was told nothing; the client gets 530 login now, and a second command before the login ends the connection, so that none is held this way
 <br>+ -M<N> (for proxy, httpsrv) at most N header lines in a request, 64 by default and -M0 for any number; a request with more is refused as soon as the line over the limit has come (400 Bad Request), and the refusal is logged as 520 by the proxy and as 712 by httpsrv; the limit of httpsrv was fixed before, 64 header lines read and a request which had them all refused
-<!-- END NEWS -->
 <p>
 <b>1.0.4</b>
 <p>
